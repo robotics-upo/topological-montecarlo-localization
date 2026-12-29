@@ -470,7 +470,7 @@ std::vector<visualization_msgs::Marker> SewerGraph::getMarkers(const std::string
     
     if (v.type == MANHOLE) 
       points.points.push_back(p);
-    else if (v.type == FORK)
+    else if (v.type == FORK || getEdges(i).size() > 2)
       forks.points.push_back(p);
     else 
       normal.points.push_back(p);

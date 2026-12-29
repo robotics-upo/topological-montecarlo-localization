@@ -1,0 +1,19 @@
+<!--
+-->
+<launch>
+
+  
+  <node name="sewer_graph" type="test_sewer_graph" pkg="sewer_graph" output="screen" args="$(find sewer_graph)/test/gis_graph">
+
+    <param name="global_frame_id" value="map"/>
+  </node>
+    
+  <node name="vis" type="rviz" pkg="rviz" args="-d $(find sewer_graph)/launch/sewer_graph.rviz"/>
+   
+  
+  <!-- Static fake TF transform for pedralbes-->
+  <!-- <node pkg="tf2_ros" type="static_transform_publisher" name="static_tf_fake" args="0 -55 0 0 0 0 map base_link" /> -->
+  <!-- Static fake TF transform for gis_graph -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="static_tf_fake" args="-83 -52 0 0 0 0 map base_link" />
+
+</launch>	

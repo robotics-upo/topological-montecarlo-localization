@@ -71,12 +71,12 @@ template <typename VertexType, typename EdgeType> class SimpleGraph {
 	bool isEdge(int index1, int index2) const;
 	
 	//! @brief Translates the information contained in the class into a string
-        //! @note The type has to have implemented the operator << 
+  //! @note The type has to have implemented the operator << 
 	std::string toString() const;
         
-        //! @brief Translates the information contained in the class into a string
-        //! @note The type has to have implemented the operator << 
-        std::string toString_2() const;
+  //! @brief Translates the information contained in the class into a string
+  //! @note The type has to have implemented the operator << 
+  std::string toString_2() const;
 	
 	//! @brief Clears all info stored in the class
 	void clear();
