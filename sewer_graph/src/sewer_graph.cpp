@@ -2,6 +2,11 @@
 #include "functions/functions.h"
 #include "functions/RealVector.h"
 #include <iostream>
+#include <algorithm>
+#include <queue>
+#include <limits>
+#include <cmath>
+#include <functional>
 
 #include <ros/ros.h>
 
@@ -253,6 +258,64 @@ int SewerGraph::getClosestVertex(double x, double y, SewerVertexType type) const
   return ret_val;
 }
 
+std::vector<int> SewerGraph::getBestRoute(int start, int goal) const {
+  std::vector<int> route;
+  const int vertex_count = nVertices();
+  if (start < 0 || start >= vertex_count || goal < 0 || goal >= vertex_count) {
+    return route;
+  }
+
+  const auto distance = [this](int from, int to) {
+    const SewerVertex a = getVertexContent(from);
+    const SewerVertex b = getVertexContent(to);
+    return std::hypot(a.x - b.x, a.y - b.y);
+  };
+
+  struct SearchNode {
+    double estimated_total_cost;
+    int vertex;
+  };
+  struct SearchNodeGreater {
+    bool operator()(const SearchNode& a, const SearchNode& b) const {
+      return a.estimated_total_cost > b.estimated_total_cost;
+    }
+  };
+
+  std::priority_queue<SearchNode, std::vector<SearchNode>, SearchNodeGreater> open;
+  std::vector<double> cost(vertex_count, std::numeric_limits<double>::infinity());
+  std::vector<int> predecessor(vertex_count, -1);
+  cost[start] = 0.0;
+  open.push(SearchNode{distance(start, goal), start});
+
+  while (!open.empty()) {
+    const SearchNode current = open.top();
+    open.pop();
+
+    const double current_estimate = cost[current.vertex] + distance(current.vertex, goal);
+    if (current.estimated_total_cost > current_estimate) {
+      continue;
+    }
+    if (current.vertex == goal) {
+      for (int vertex = goal; vertex != -1; vertex = predecessor[vertex]) {
+        route.push_back(vertex);
+      }
+      std::reverse(route.begin(), route.end());
+      return route;
+    }
+
+    const std::list<int> neighbours = getEdges(current.vertex);
+    for (std::list<int>::const_iterator it = neighbours.begin(); it != neighbours.end(); ++it) {
+      const double candidate_cost = cost[current.vertex] + distance(current.vertex, *it);
+      if (candidate_cost < cost[*it]) {
+        cost[*it] = candidate_cost;
+        predecessor[*it] = current.vertex;
+        open.push(SearchNode{candidate_cost + distance(*it, goal), *it});
+      }
+    }
+  }
+  return route;
+}
+
 double SewerGraph::getDistanceToClosestManhole(double x, double y) const {
   return getDistanceToClosestVertex(x, y, MANHOLE);
 }
@@ -414,7 +477,7 @@ void SewerGraph::addKMLStyle(kmldom::DocumentPtr& doc) const
 }
 
 std::vector<visualization_msgs::Marker> SewerGraph::getMarkers(const std::string &ref_frame) const {
-  visualization_msgs::Marker points, forks, lines, normal;
+  visualization_msgs::Marker points, forks, lines;
   points.header.frame_id = ref_frame;
   points.header.stamp = ros::Time::now();
   // points.ns = "sewer_graph";
@@ -456,10 +519,6 @@ std::vector<visualization_msgs::Marker> SewerGraph::getMarkers(const std::string
   lines.color.g = 1.0;
   lines.color.b = 1.0;
   lines.color.a = 0.3;
-  normal.color.r = 1.0;
-  normal.color.g = 1.0;
-  normal.color.a = 1.0;
-
   geometry_msgs::Point p, p1;
   
   for (unsigned int i = 0; i < nVertices(); i++) {
@@ -472,8 +531,6 @@ std::vector<visualization_msgs::Marker> SewerGraph::getMarkers(const std::string
       points.points.push_back(p);
     else if (v.type == FORK || getEdges(i).size() > 2)
       forks.points.push_back(p);
-    else 
-      normal.points.push_back(p);
   
     // Representing edges  
   
@@ -494,7 +551,6 @@ std::vector<visualization_msgs::Marker> SewerGraph::getMarkers(const std::string
   ret.push_back(lines);
   ret.push_back(points);
   ret.push_back(forks);
-  ret.push_back(normal);
   
   return ret;
 }

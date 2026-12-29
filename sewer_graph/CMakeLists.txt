@@ -81,6 +81,9 @@ target_link_libraries(sewer_graph ${LIBS})
 add_executable(test_sewer_graph src/exec/test_sewer_graph.cpp)
 target_link_libraries(test_sewer_graph ${PROJECT_NAME} ${LIBS})
 
+add_executable(test_sewer_graph_planner src/exec/test_sewer_graph_planner.cpp)
+target_link_libraries(test_sewer_graph_planner ${PROJECT_NAME} ${LIBS})
+
 add_executable(dxf_to_sewer_graph src/exec/dxf_to_sewer_graph.cpp src/test_creationclass.cpp)
 target_link_libraries(dxf_to_sewer_graph ${PROJECT_NAME} ${LIBS})
 
@@ -99,6 +102,17 @@ install(TARGETS sewer_graph
 #   ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
   LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
 #   RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+
+install(TARGETS test_sewer_graph_planner
+  RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+
+install(DIRECTORY launch/
+  DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/launch
+)
+install(FILES test/gis_graph
+  DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/test
 )
 
 install(DIRECTORY include/${PROJECT_NAME}/

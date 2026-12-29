@@ -83,6 +83,10 @@ public:
   
   int getClosestVertex(double x, double y, SewerVertexType type = ALL) const;
   
+  //! Returns the shortest path between two vertices using local-coordinate distance.
+  //! Returns an empty vector if either vertex is invalid or no route exists.
+  std::vector<int> getBestRoute(int start, int goal) const;
+  
   double getDistanceToClosestEdge(double x, double y, int &id1, int &id2) const;
   
   double getClosestEdgeAngle(double x, double y) const;
