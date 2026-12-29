@@ -5,7 +5,7 @@
 
 #include <iostream>
 
-namespace UAVFlightPlan {
+namespace sewer_graph {
 
 bool writeKMLToFile(const std::string &file, const kmldom::KmlPtr &kml) {
   bool ret_val = true;
