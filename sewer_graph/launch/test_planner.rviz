@@ -93,13 +93,13 @@ Visualization Manager:
       Queue Size: 100
       Value: true
     - Class: rviz/MarkerArray
-      Enabled: false
+      Enabled: true
       Marker Topic: /graph_node_labels
       Name: Graph node numbers
       Namespaces:
-        {}
+        graph_node_ids: true
       Queue Size: 100
-      Value: false
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -128,16 +128,16 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 337.80511474609375
+      Distance: 467.7576904296875
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: -54.79356384277344
-        Y: -264.0570373535156
-        Z: -58.46955490112305
+        X: 64.58509826660156
+        Y: -148.3790740966797
+        Z: -58.47153854370117
       Focal Shape Fixed Size: false
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
