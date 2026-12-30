@@ -1,5 +1,5 @@
 <launch>
-  <arg name="graph_name" default="gis_graph"/>
+  <arg name="graph_name" default="gis_graph_reduced"/>
   <arg name="graph_file" default="$(find sewer_graph)/test/$(arg graph_name)"/>
   <arg name="start_vertex" default="83"/>
   <arg name="goal_vertex" default="22"/>
